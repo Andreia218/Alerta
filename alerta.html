@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Security Scan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: black;
+    color: #00ff00;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+#screen {
+    width: 100%;
+    padding: 20px;
+}
+
+#alert {
+    display: none;
+    color: red;
+    font-size: 22px;
+    animation: blink 0.5s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+.progress {
+    width: 100%;
+    background: #222;
+    margin-top: 20px;
+}
+
+.progress-bar {
+    height: 20px;
+    width: 0%;
+    background: red;
+    transition: width 0.3s;
+}
+button {
+    margin-top: 20px;
+    padding: 12px;
+    font-size: 18px;
+}
+</style>
+</head>
+<body>
+
+<div id="screen">
+    <h2>Verificando segurança do dispositivo...</h2>
+    <p id="deviceInfo"></p>
+
+    <div class="progress">
+        <div class="progress-bar" id="bar"></div>
+    </div>
+
+    <div id="alert">
+        ⚠️ AMEAÇA DETECTADA ⚠️<br>
+        Enviando dados para servidor externo...
+        <br><br>
+        <button onclick="reveal()">Tentar corrigir</button>
+    </div>
+</div>
+
+<audio id="alarm" src="SEU_ALARME.mp3"></audio>
+
+<script>
+let device = navigator.userAgent;
+document.getElementById("deviceInfo").innerText = "Dispositivo detectado: " + device;
+
+let width = 0;
+let bar = document.getElementById("bar");
+
+let interval = setInterval(function() {
+    if (width >= 100) {
+        clearInterval(interval);
+        triggerAlert();
+    } else {
+        width++;
+        bar.style.width = width + "%";
+    }
+}, 50);
+
+function triggerAlert() {
+    document.body.style.background = "#300";
+    document.getElementById("alert").style.display = "block";
+    document.getElementById("alarm").play();
+    if (navigator.vibrate) {
+        navigator.vibrate([300, 200, 300, 200, 500]);
+    }
+}
+
+function reveal() {
+    alert("😂 RELAXA! ERA SÓ UMA PEGADINHA!");
+    location.reload();
+}
+</script>
+
+</body>
+</html>
